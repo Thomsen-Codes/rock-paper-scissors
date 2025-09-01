@@ -25,29 +25,45 @@ function getHumanChoice() {
   }
 }
 
-//Declare the players score variable
-let humanScore = 0;
-let computerScore = 0;
+//have five rounds for the game
+function playGame() {
+  //Declare the players score variable
+  let humanScore = 0;
+  let computerScore = 0;
 
-//The following function decides who wins the round, updates the score, and prints a message
-let humanChoice = getHumanChoice();
-let computerChoice = getComputerChoice();
+  function playRound(humanChoice, computerChoice) {
+    console.log(`Human picked:`, humanChoice);
+    console.log(`Computer picked:`, computerChoice);
 
-function playRound(humanChoice, computerChoice) {
-  console.log(`Human picked:`, humanChoice);
-  console.log(`Computer picked:`, computerChoice);
-  if (humanChoice === computerChoice) {
-    console.log(`Its a tie`);
-  } else if (
-    (humanChoice === "rock" && computerChoice === "scissors") ||
-    (humanChoice === "paper" && computerChoice === "rock") ||
-    (humanChoice === "scissors" && computerChoice === "paper")
-  ) {
-    humanScore++;
-    console.log(`You win!`);
+    if (humanChoice === computerChoice) {
+      console.log(`Its a tie`);
+    } else if (
+      (humanChoice === "rock" && computerChoice === "scissors") ||
+      (humanChoice === "paper" && computerChoice === "rock") ||
+      (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
+      humanScore++;
+
+      console.log(`You win!`);
+    } else {
+      computerScore++;
+      console.log(`Computer wins!`);
+    }
+  }
+
+  for (let i = 0; i < 5; i++) {
+    let humanChoice = getHumanChoice();
+    let computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+  }
+
+  console.log(`Final scores: Human: ${humanScore}, Clanker ${computerScore}`);
+  if (humanScore > computerScore) {
+    console.log(`Human wins with ${humanScore} points`);
+  } else if (humanScore < computerScore) {
+    console.log(`Clanker wins! with: ${computerScore} points`);
   } else {
-    computerScore++;
-    console.log(`Computer wins!`);
+    console.log(`Its a tie!`);
   }
 }
-playRound(humanChoice, computerChoice);
+playGame();
