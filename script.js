@@ -57,11 +57,11 @@ function playGame() {
     playRound(humanChoice, computerChoice);
   }
 
-  console.log(`Final scores: Human: ${humanScore}, Clanker ${computerScore}`);
+  console.log(`Final scores: Human: ${humanScore}, Computer ${computerScore}`);
   if (humanScore > computerScore) {
     console.log(`Human wins with ${humanScore} points`);
   } else if (humanScore < computerScore) {
-    console.log(`Clanker wins! with: ${computerScore} points`);
+    console.log(`Computer wins! with: ${computerScore} points`);
   } else {
     console.log(`Its a tie!`);
   }
