@@ -1,10 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="script.js" defer></script>
-    <title>Rock Paper Scissors</title>
-  </head>
-  <body></body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <title>Rock Paper Scissors</title>
+</head>
+
+<body>
+  <header>
+    <h1>Rock Paper Scissors</h1>
+  </header>
+  <div class="scores-board">
+    <div class="badge" id="user-label">User</div>
+    <div class="badge" id="computer-label">Comp</div>
+    <span id="user-score">0</span>:<span id="computer-score">0</span>
+  </div>
+
+  <div class="results">
+    <span class="user-choice"></span>
+    <span class="computer-choice"></span>
+    <p>Paper beats rock. You win!</p>
+  </div>
+  <!-- the choices -->
+  <div class="choices">
+    <div class="choice">
+      <img src="images/icon-rock.svg" alt="">
+    </div>
+    <div class="choice">
+      <img src="images/icon-paper.svg" alt="">
+    </div>
+    <div class="choice">
+      <img src="images/icon-scissors.svg" alt="">
+    </div>
+  </div>
+
+  <p id="action-message">Make your move</p>
+</body>
+
 </html>
